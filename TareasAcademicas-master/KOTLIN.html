@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KOTLIN.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="todokt">Todo.kt</h2>
+<pre class="hljs"><code><div>
+
+<span class="hljs-keyword">import</span> com.google.firebase.firestore.ServerTimestamp
+<span class="hljs-keyword">import</span> java.util.Date
+
+<span class="hljs-keyword">data</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Todo</span></span>(
+    <span class="hljs-keyword">val</span> id: String = <span class="hljs-string">""</span>,
+    <span class="hljs-keyword">val</span> text: String = <span class="hljs-string">""</span>,
+    <span class="hljs-keyword">val</span> completed: <span class="hljs-built_in">Boolean</span> = <span class="hljs-literal">false</span>,
+    <span class="hljs-keyword">val</span> userId: String = <span class="hljs-string">""</span>,
+    <span class="hljs-meta">@ServerTimestamp</span> <span class="hljs-keyword">val</span> createdAt: Date? = <span class="hljs-literal">null</span>
+)
+</div></code></pre>
+<h2 id="todoadapterkt">TodoAdapter.kt</h2>
+<pre class="hljs"><code><div>
+
+<span class="hljs-keyword">import</span> android.graphics.Paint
+<span class="hljs-keyword">import</span> android.util.Log
+<span class="hljs-keyword">import</span> android.view.LayoutInflater
+<span class="hljs-keyword">import</span> android.view.View
+<span class="hljs-keyword">import</span> android.view.ViewGroup
+<span class="hljs-keyword">import</span> android.widget.CheckBox
+<span class="hljs-keyword">import</span> android.widget.TextView
+<span class="hljs-keyword">import</span> androidx.recyclerview.widget.RecyclerView
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">TodoAdapter</span></span>(
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">val</span> onTodoChecked: (Todo, <span class="hljs-built_in">Boolean</span>) -&gt; <span class="hljs-built_in">Unit</span>
+) : RecyclerView.Adapter&lt;TodoAdapter.TodoViewHolder&gt;() {
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">val</span> todos = mutableListOf&lt;Todo&gt;()
+
+    <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">TodoViewHolder</span></span>(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        <span class="hljs-keyword">val</span> textView: TextView = itemView.findViewById(R.id.textView)
+        <span class="hljs-keyword">val</span> checkBox: CheckBox = itemView.findViewById(R.id.checkBox)
+    }
+
+    <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">onCreateViewHolder</span><span class="hljs-params">(parent: <span class="hljs-type">ViewGroup</span>, viewType: <span class="hljs-type">Int</span>)</span></span>: TodoViewHolder {
+        <span class="hljs-keyword">val</span> itemView = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_todo, parent, <span class="hljs-literal">false</span>)
+        <span class="hljs-keyword">return</span> TodoViewHolder(itemView)
+    }
+
+    <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">onBindViewHolder</span><span class="hljs-params">(holder: <span class="hljs-type">TodoViewHolder</span>, position: <span class="hljs-type">Int</span>)</span></span> {
+        <span class="hljs-keyword">val</span> currentTodo = todos[position]
+        
+        holder.textView.text = currentTodo.text
+        holder.checkBox.isChecked = currentTodo.completed
+
+        <span class="hljs-comment">// Aplicar estilo de tachado si está completado</span>
+        <span class="hljs-keyword">if</span> (currentTodo.completed) {
+            holder.textView.paintFlags = holder.textView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+        } <span class="hljs-keyword">else</span> {
+            holder.textView.paintFlags = holder.textView.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+        }
+
+        <span class="hljs-comment">// Remover listeners previos para evitar duplicados</span>
+        holder.checkBox.setOnCheckedChangeListener(<span class="hljs-literal">null</span>)
+        
+        <span class="hljs-comment">// Configurar nuevo listener</span>
+        holder.checkBox.setOnCheckedChangeListener { _, isChecked -&gt;
+            <span class="hljs-keyword">if</span> (isChecked != currentTodo.completed) {
+                Log.d(<span class="hljs-string">"TodoAdapter"</span>, <span class="hljs-string">"Checkbox changed for <span class="hljs-subst">${currentTodo.text}</span>: <span class="hljs-variable">$isChecked</span>"</span>)
+                onTodoChecked(currentTodo, isChecked)
+            }
+        }
+    }
+
+    <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">getItemCount</span><span class="hljs-params">()</span></span>: <span class="hljs-built_in">Int</span> = todos.size
+
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">updateTodos</span><span class="hljs-params">(newTodos: <span class="hljs-type">List</span>&lt;<span class="hljs-type">Todo</span>&gt;)</span></span> {
+        Log.d(<span class="hljs-string">"TodoAdapter"</span>, <span class="hljs-string">"Updating todos. New count: <span class="hljs-subst">${newTodos.size}</span>"</span>)
+        todos.clear()
+        todos.addAll(newTodos)
+        notifyDataSetChanged()
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">addTodo</span><span class="hljs-params">(todo: <span class="hljs-type">Todo</span>)</span></span> {
+        todos.add(<span class="hljs-number">0</span>, todo)
+        notifyItemInserted(<span class="hljs-number">0</span>)
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">updateTodo</span><span class="hljs-params">(updatedTodo: <span class="hljs-type">Todo</span>)</span></span> {
+        <span class="hljs-keyword">val</span> index = todos.indexOfFirst { it.id == updatedTodo.id }
+        <span class="hljs-keyword">if</span> (index != -<span class="hljs-number">1</span>) {
+            todos[index] = updatedTodo
+            notifyItemChanged(index)
+        }
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">removeTodo</span><span class="hljs-params">(todoId: <span class="hljs-type">String</span>)</span></span> {
+        <span class="hljs-keyword">val</span> index = todos.indexOfFirst { it.id == todoId }
+        <span class="hljs-keyword">if</span> (index != -<span class="hljs-number">1</span>) {
+            todos.removeAt(index)
+            notifyItemRemoved(index)
+        }
+    }
+}
+
+</div></code></pre>
+<h2 id="mainactivitykt">MainActivity.kt</h2>
+<pre class="hljs"><code><div>
+
+<span class="hljs-keyword">import</span> android.content.Intent
+<span class="hljs-keyword">import</span> android.os.Bundle
+<span class="hljs-keyword">import</span> android.util.Log
+<span class="hljs-keyword">import</span> android.widget.Button
+<span class="hljs-keyword">import</span> android.widget.EditText
+<span class="hljs-keyword">import</span> android.widget.Toast
+<span class="hljs-keyword">import</span> androidx.appcompat.app.AppCompatActivity
+<span class="hljs-keyword">import</span> androidx.recyclerview.widget.LinearLayoutManager
+<span class="hljs-keyword">import</span> androidx.recyclerview.widget.RecyclerView
+<span class="hljs-keyword">import</span> com.google.firebase.auth.FirebaseAuth
+<span class="hljs-keyword">import</span> com.google.firebase.firestore.FieldValue
+<span class="hljs-keyword">import</span> com.google.firebase.firestore.FirebaseFirestore
+<span class="hljs-keyword">import</span> com.google.firebase.firestore.ListenerRegistration
+<span class="hljs-keyword">import</span> com.google.firebase.firestore.Query
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MainActivity</span> : <span class="hljs-type">AppCompatActivity</span></span>() {
+
+    <span class="hljs-keyword">companion</span> <span class="hljs-keyword">object</span> {
+        <span class="hljs-keyword">private</span> <span class="hljs-keyword">const</span> <span class="hljs-keyword">val</span> TAG = <span class="hljs-string">"MainActivity"</span>
+    }
+
+    <span class="hljs-comment">// Firebase</span>
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> auth: FirebaseAuth
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> db: FirebaseFirestore
+
+    <span class="hljs-comment">// Views</span>
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> recyclerView: RecyclerView
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> todoEditText: EditText
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> addButton: Button
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> signOutButton: Button
+
+    <span class="hljs-comment">// UI/State</span>
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> todoAdapter: TodoAdapter
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> todosListener: ListenerRegistration? = <span class="hljs-literal">null</span>
+
+    <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">onCreate</span><span class="hljs-params">(savedInstanceState: <span class="hljs-type">Bundle</span>?)</span></span> {
+        <span class="hljs-keyword">super</span>.onCreate(savedInstanceState)
+
+        auth = FirebaseAuth.getInstance()
+        db = FirebaseFirestore.getInstance()
+
+        <span class="hljs-comment">// Verificar autenticación ANTES de inflar el layout si vas a navegar</span>
+        <span class="hljs-keyword">if</span> (auth.currentUser == <span class="hljs-literal">null</span>) {
+            navigateToLogin()
+            <span class="hljs-keyword">return</span>
+        }
+
+        setContentView(R.layout.activity_main)
+        initViews()
+        setupRecyclerView()
+        setupClickListeners()
+        loadTodos()
+
+        Log.d(TAG, <span class="hljs-string">"Usuario autenticado: <span class="hljs-subst">${auth.currentUser?.email}</span>"</span>)
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">initViews</span><span class="hljs-params">()</span></span> {
+        recyclerView = findViewById(R.id.recyclerView)
+        todoEditText = findViewById(R.id.todoEditText)
+        addButton = findViewById(R.id.addButton)
+        signOutButton = findViewById(R.id.signOutButton)
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">setupRecyclerView</span><span class="hljs-params">()</span></span> {
+        recyclerView.layoutManager = LinearLayoutManager(<span class="hljs-keyword">this</span>)
+        <span class="hljs-comment">// El adaptador recibe un callback para marcar completado</span>
+        todoAdapter = TodoAdapter { todo, isChecked -&gt;
+            updateTodoCompleted(todo, isChecked)
+        }
+        recyclerView.adapter = todoAdapter
+        Log.d(TAG, <span class="hljs-string">"RecyclerView configurado"</span>)
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">setupClickListeners</span><span class="hljs-params">()</span></span> {
+        addButton.setOnClickListener { addNewTodo() }
+        signOutButton.setOnClickListener { signOut() }
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">addNewTodo</span><span class="hljs-params">()</span></span> {
+        <span class="hljs-keyword">val</span> todoText = todoEditText.text.toString().trim()
+        <span class="hljs-keyword">if</span> (todoText.isEmpty()) {
+            Toast.makeText(<span class="hljs-keyword">this</span>, <span class="hljs-string">"Por favor ingresa una tarea"</span>, Toast.LENGTH_SHORT).show()
+            <span class="hljs-keyword">return</span>
+        }
+
+        <span class="hljs-keyword">val</span> userId = auth.currentUser?.uid ?: <span class="hljs-keyword">return</span>
+
+        <span class="hljs-keyword">val</span> todo = hashMapOf(
+            <span class="hljs-string">"text"</span> to todoText,
+            <span class="hljs-string">"completed"</span> to <span class="hljs-literal">false</span>,
+            <span class="hljs-string">"userId"</span> to userId,
+            <span class="hljs-string">"createdAt"</span> to FieldValue.serverTimestamp()
+        )
+
+        Log.d(TAG, <span class="hljs-string">"Agregando nuevo todo: <span class="hljs-variable">$todoText</span>"</span>)
+
+        db.collection(<span class="hljs-string">"todos"</span>)
+            .add(todo)
+            .addOnSuccessListener { documentReference -&gt;
+                Log.d(TAG, <span class="hljs-string">"Todo agregado exitosamente con ID: <span class="hljs-subst">${documentReference.id}</span>"</span>)
+                todoEditText.text.clear()
+                Toast.makeText(<span class="hljs-keyword">this</span>, <span class="hljs-string">"Tarea agregada"</span>, Toast.LENGTH_SHORT).show()
+                <span class="hljs-comment">// Crear un item local con el ID retornado para permitir actualizarlo de inmediato</span>
+                <span class="hljs-keyword">val</span> localTodo = Todo(
+                    id = documentReference.id,
+                    text = todoText,
+                    completed = <span class="hljs-literal">false</span>,
+                    userId = userId,
+                    createdAt = <span class="hljs-literal">null</span>
+                )
+                <span class="hljs-comment">// Añadir al adaptador para que el usuario pueda interactuar (ej. marcar completado)</span>
+                todoAdapter.addTodo(localTodo)
+            }
+            .addOnFailureListener { e -&gt;
+                Log.e(TAG, <span class="hljs-string">"Error al agregar todo"</span>, e)
+                Toast.makeText(<span class="hljs-keyword">this</span>, <span class="hljs-string">"Error al agregar tarea: <span class="hljs-subst">${e.message}</span>"</span>, Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">updateTodoCompleted</span><span class="hljs-params">(todo: <span class="hljs-type">Todo</span>, isCompleted: <span class="hljs-type">Boolean</span>)</span></span> {
+        <span class="hljs-keyword">if</span> (todo.id.isEmpty()) {
+            Log.e(TAG, <span class="hljs-string">"Error: ID del todo está vacío"</span>)
+            <span class="hljs-keyword">return</span>
+        }
+
+        Log.d(TAG, <span class="hljs-string">"Actualizando todo <span class="hljs-subst">${todo.id}</span>: completed=<span class="hljs-variable">$isCompleted</span>"</span>)
+
+        db.collection(<span class="hljs-string">"todos"</span>)
+            .document(todo.id)
+            .update(<span class="hljs-string">"completed"</span>, isCompleted)
+            .addOnSuccessListener {
+                Log.d(TAG, <span class="hljs-string">"Todo actualizado exitosamente"</span>)
+            }
+            .addOnFailureListener { e -&gt;
+                Log.e(TAG, <span class="hljs-string">"Error al actualizar todo"</span>, e)
+                Toast.makeText(<span class="hljs-keyword">this</span>, <span class="hljs-string">"Error al actualizar: <span class="hljs-subst">${e.message}</span>"</span>, Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">loadTodos</span><span class="hljs-params">()</span></span> {
+        <span class="hljs-keyword">val</span> userId = auth.currentUser?.uid ?: <span class="hljs-keyword">return</span>
+        Log.d(TAG, <span class="hljs-string">"Cargando todos para usuario: <span class="hljs-variable">$userId</span>"</span>)
+
+        <span class="hljs-comment">// Remover listener anterior si existe</span>
+        todosListener?.remove()
+
+        todosListener = db.collection(<span class="hljs-string">"todos"</span>)
+            .whereEqualTo(<span class="hljs-string">"userId"</span>, userId)
+            .orderBy(<span class="hljs-string">"createdAt"</span>, Query.Direction.DESCENDING)
+            .addSnapshotListener { snapshots, error -&gt;
+                <span class="hljs-keyword">if</span> (error != <span class="hljs-literal">null</span>) {
+                    Log.e(TAG, <span class="hljs-string">"Error al escuchar cambios"</span>, error)
+                    Toast.makeText(<span class="hljs-keyword">this</span>, <span class="hljs-string">"Error: <span class="hljs-subst">${error.message}</span>"</span>, Toast.LENGTH_SHORT).show()
+                    <span class="hljs-keyword">return</span><span class="hljs-symbol">@addSnapshotListener</span>
+                }
+
+                <span class="hljs-keyword">if</span> (snapshots == <span class="hljs-literal">null</span>) {
+                    Log.w(TAG, <span class="hljs-string">"Snapshots es null"</span>)
+                    <span class="hljs-keyword">return</span><span class="hljs-symbol">@addSnapshotListener</span>
+                }
+
+                <span class="hljs-keyword">val</span> todoList = snapshots.documents.mapNotNull { doc -&gt;
+                    <span class="hljs-keyword">try</span> {
+                        doc.toObject(Todo::<span class="hljs-class"><span class="hljs-keyword">class</span>.<span class="hljs-title">java</span>)?.<span class="hljs-title">copy</span></span>(id = doc.id)
+                    } <span class="hljs-keyword">catch</span> (e: Exception) {
+                        Log.e(TAG, <span class="hljs-string">"Error al parsear documento <span class="hljs-subst">${doc.id}</span>"</span>, e)
+                        <span class="hljs-literal">null</span>
+                    }
+                }
+
+                Log.d(TAG, <span class="hljs-string">"Todos cargados: <span class="hljs-subst">${todoList.size}</span> items"</span>)
+                <span class="hljs-comment">// Actualizar adaptador</span>
+                todoAdapter.updateTodos(todoList)
+
+                <span class="hljs-keyword">if</span> (todoList.isEmpty()) {
+                    Toast.makeText(<span class="hljs-keyword">this</span>, <span class="hljs-string">"No hay tareas. ¡Agrega una!"</span>, Toast.LENGTH_SHORT).show()
+                }
+            }
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">signOut</span><span class="hljs-params">()</span></span> {
+        Log.d(TAG, <span class="hljs-string">"Cerrando sesión"</span>)
+        todosListener?.remove()
+        auth.signOut()
+        navigateToLogin()
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">navigateToLogin</span><span class="hljs-params">()</span></span> {
+        startActivity(Intent(<span class="hljs-keyword">this</span>, LoginActivity::<span class="hljs-class"><span class="hljs-keyword">class</span>.<span class="hljs-title">java</span>))</span>
+        finish()
+    }
+
+    <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">onDestroy</span><span class="hljs-params">()</span></span> {
+        <span class="hljs-keyword">super</span>.onDestroy()
+        todosListener?.remove()
+        todosListener = <span class="hljs-literal">null</span>
+    }
+}
+
+</div></code></pre>
+<h2 id="loginactivitykt">LoginActivity.kt</h2>
+<pre class="hljs"><code><div>
+
+<span class="hljs-keyword">import</span> android.content.Intent
+<span class="hljs-keyword">import</span> androidx.appcompat.app.AppCompatActivity
+<span class="hljs-keyword">import</span> android.os.Bundle
+<span class="hljs-keyword">import</span> android.widget.Button
+<span class="hljs-keyword">import</span> android.widget.EditText
+<span class="hljs-keyword">import</span> android.widget.Toast
+<span class="hljs-keyword">import</span> com.google.firebase.auth.FirebaseAuth
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">LoginActivity</span> : <span class="hljs-type">AppCompatActivity</span></span>() {
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">lateinit</span> <span class="hljs-keyword">var</span> auth: FirebaseAuth
+
+    <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">onCreate</span><span class="hljs-params">(savedInstanceState: <span class="hljs-type">Bundle</span>?)</span></span> {
+        <span class="hljs-keyword">super</span>.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_login)
+
+        auth = FirebaseAuth.getInstance()
+
+        <span class="hljs-keyword">val</span> emailEditText = findViewById&lt;EditText&gt;(R.id.emailEditText)
+        <span class="hljs-keyword">val</span> passwordEditText = findViewById&lt;EditText&gt;(R.id.passwordEditText)
+        <span class="hljs-keyword">val</span> loginButton = findViewById&lt;Button&gt;(R.id.loginButton)
+        <span class="hljs-keyword">val</span> signUpButton = findViewById&lt;Button&gt;(R.id.signUpButton)
+
+        loginButton.setOnClickListener {
+            <span class="hljs-keyword">val</span> email = emailEditText.text.toString()
+            <span class="hljs-keyword">val</span> password = passwordEditText.text.toString()
+
+            <span class="hljs-keyword">if</span> (email.isNotEmpty() &amp;&amp; password.isNotEmpty()) {
+                auth.signInWithEmailAndPassword(email, password)
+                    .addOnCompleteListener(<span class="hljs-keyword">this</span>) { task -&gt;
+                        <span class="hljs-keyword">if</span> (task.isSuccessful) {
+                            <span class="hljs-keyword">val</span> user = auth.currentUser
+                            startActivity(Intent(<span class="hljs-keyword">this</span>, MainActivity::<span class="hljs-class"><span class="hljs-keyword">class</span>.<span class="hljs-title">java</span>))</span>
+                            finish()
+                        } <span class="hljs-keyword">else</span> {
+                            Toast.makeText(baseContext, <span class="hljs-string">"Authentication failed."</span>,
+                                Toast.LENGTH_SHORT).show()
+                        }
+                    }
+            } <span class="hljs-keyword">else</span> {
+                Toast.makeText(baseContext, <span class="hljs-string">"Please fill all fields."</span>,
+                    Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        signUpButton.setOnClickListener {
+            <span class="hljs-keyword">val</span> email = emailEditText.text.toString()
+            <span class="hljs-keyword">val</span> password = passwordEditText.text.toString()
+
+            <span class="hljs-keyword">if</span> (email.isNotEmpty() &amp;&amp; password.isNotEmpty()) {
+                auth.createUserWithEmailAndPassword(email, password)
+                    .addOnCompleteListener(<span class="hljs-keyword">this</span>) { task -&gt;
+                        <span class="hljs-keyword">if</span> (task.isSuccessful) {
+                            <span class="hljs-keyword">val</span> user = auth.currentUser
+                            startActivity(Intent(<span class="hljs-keyword">this</span>, MainActivity::<span class="hljs-class"><span class="hljs-keyword">class</span>.<span class="hljs-title">java</span>))</span>
+                            finish()
+                        } <span class="hljs-keyword">else</span> {
+                            Toast.makeText(baseContext, <span class="hljs-string">"Authentication failed."</span>,
+                                Toast.LENGTH_SHORT).show()
+                        }
+                    }
+            } <span class="hljs-keyword">else</span> {
+                Toast.makeText(baseContext, <span class="hljs-string">"Please fill all fields."</span>,
+                    Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
+</div></code></pre>
+
+</body>
+</html>

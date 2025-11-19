@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1054323812779",
+    "project_id": "iot-2025-evaluacion2-samt",
+    "storage_bucket": "iot-2025-evaluacion2-samt.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1054323812779:android:2304042a269cda475fcaee",
+        "android_client_info": {
+          "package_name": "cl.soyelseba.tareasacademicas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwU3gIjp9I-gAtArpQivE1r4t_aaEdjB4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
